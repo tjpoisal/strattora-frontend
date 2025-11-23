@@ -1,0 +1,59 @@
+{
+  "name": "strattora-frontend",
+  "version": "1.0.0",
+  "description": "Strattora IQ³ Suite - Desktop Application (Windows/macOS/iOS)",
+  "main": "electron.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "electron": "electron .",
+    "desktop-dev": "concurrently \"npm run dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "build-windows": "npm run build && electron-builder --win",
+    "build-mac": "npm run build && electron-builder --mac",
+    "build-ios": "cap sync && cap open ios"
+  },
+  "dependencies": {
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@supabase/supabase-js": "^2.45.4",
+    "zustand": "^4.5.5",
+    "@tanstack/react-query": "^5.56.2",
+    "date-fns": "^3.6.0",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "recharts": "^2.12.7",
+    "lucide-react": "^0.445.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "@types/node": "^22.7.4",
+    "@types/react": "^18.3.10",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "electron": "^32.1.2",
+    "electron-builder": "^25.0.5",
+    "concurrently": "^9.0.1",
+    "wait-on": "^8.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "build": {
+    "appId": "com.strattora.desktop",
+    "productName": "Strattora IQ³ Suite",
+    "files": ["out/**/*", "electron.js"],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": ["dmg"]
+    },
+    "win": {
+      "target": ["nsis"]
+    }
+  }
+}
