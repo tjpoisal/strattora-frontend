@@ -14,7 +14,7 @@
     "build-ios": "cap sync && cap open ios"
   },
   "dependencies": {
-    "next": "14.2.15",
+    "next": "15.5.18",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "@supabase/supabase-js": "^2.45.4",
@@ -36,7 +36,7 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "electron": "^32.1.2",
+    "electron": "^42.3.0",
     "electron-builder": "^25.0.5",
     "concurrently": "^9.0.1",
     "wait-on": "^8.0.1",
